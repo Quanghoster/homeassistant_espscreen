@@ -338,3 +338,26 @@ wt32sc01:
   model: WT32-SC01
   status: experimental
   # Wireless-Tag's WT32-SC01: a classic ESP32 (WROVER, 16 MB flash, PSRAM) with an ST7796S over SPI.
+
+panlee-zx3d95ce01s:
+  file: panlee-zx3d95ce01s.yaml
+  name: Panlee
+  model: ZX3D95CE01S-TR-V12
+  status: experimental
+  # Panlee 3.95-inch 480x480 ESP32-S3 with GC9503V RGB display and FT6336U touch.
+  # Hardware details are unverified; init sequence derived from datasheet/community sources.
+
+elecrowp45-p4:
+  file: elecrow-p4-5.yaml
+  name: Elecrow
+  model: CrowPanel Advanced 5.0 ESP32-P4
+  status: experimental
+  # Elecrow's CrowPanel Advanced 5.0-inch 800 x 480 RGB panel with an ESP32-P4 and hosted ESP32-C6 Wi-Fi.
+  # The board file follows Elecrow's V2.0 ESPHome example; audio is not yet configured.
+
+elecrowp45:
+  file: elecrow-s3-5.yaml
+  name: Elecrow
+  model: CrowPanel Advanced 5.0 ESP32-S3
+  status: experimental
+  # Elecrow's CrowPanel Advanced 5.0-inch 800 x 480 RGB panel with an ESP32-S3-WROOM-1, GT911 touch and I2C backlight.
