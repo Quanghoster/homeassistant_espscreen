@@ -1,3 +1,8 @@
+## 0.4.136 (firmware 0.82.0)
+- **New board: Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 (experimental).** The 5-inch 800 x 480 RGB panel with an ESP32-S3-WROOM-1, ST7262 display, GT911 capacitive touch and an I2C backlight controller is now in New screen. The board file follows Elecrow's V1.2/V1.3 ESPHome example and uses the `rpi_dpi_rgb` display platform.
+- **Elecrow CrowPanel Advanced 5.0-inch ESP32-P4 becomes its own board.** The existing ESP32-P4 variant is now listed separately as *Elecrow CrowPanel Advanced 5.0 ESP32-P4*, with board key `elecrowp45-p4`, so the `elecrowp45` key can point to the ESP32-S3 variant (SKU `DIS02050A` / `DIS02050A001`). If you installed the P4 variant before, it stays on its existing board key.
+- **Panlee ZX3D95CE01S-TR-V12 remains available** on the fork alongside the Elecrow boards.
+
 ## 0.4.134 (firmware 0.82.0)
 - **No more warning about a page a tile leads to.** The editor said there was no route to a page that is not in the page dots, also when a button went there, or any other tile with a tap or a hold of your own. It now counts those, and a tile that goes back or to Home counts as a way home. Updating the app is enough (GitHub #627).
 
