@@ -5,8 +5,8 @@
 # - 249: mute the on-board amplifier
 # The microphone and amplifier use separate I2S buses so the screen can listen and speak without sharing one.
 packages:
-  # The shared mixer, media player and call controls.
-  speaker: !include ../features/audio-speaker.yaml
+  # The shared microphone, mixer, media player and call controls.
+  audio: !include ../features/audio.yaml
   # Switch the amplifier on when sound plays and off in silence.
   audio_amplifier: !include ../features/audio-amplifier.yaml
 
@@ -34,13 +34,12 @@ speaker:
   - id: !extend ts_speaker_out
     audio_dac: !remove
 
-# The microphone is PDM, not an external ADC; it keeps the settings from features/audio.yaml and only overrides
-# the I2S bus and data pin via the AUDIO_DIN_PIN substitution, then sets pdm: true.
+# The microphone is PDM, not an external ADC; it keeps the settings from features/audio.yaml (adc_type,
+# sample_rate, bits_per_sample and channel) and only sets pdm: true. AUDIO_DIN_PIN (GPIO20) and AUDIO_MIC_BUS
+# (ts_mic_bus) come from the substitutions above and from the i2s_audio block below.
 microphone:
   - id: !extend ts_microphone
     pdm: true
-    i2s_din_pin: GPIO20
-    i2s_audio_id: ts_mic_bus
 
 # The audio controller's amplifier control. It shares the I2C bus with the backlight and GT911.
 switch:
