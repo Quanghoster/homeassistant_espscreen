@@ -4,7 +4,7 @@ import os
 import re
 
 
-REPO = 'https://github.com/MaxGramser/homeassistant_espscreen'
+REPO = 'https://github.com/Quanghoster/homeassistant_espscreen'
 
 # The branch a screen's YAML builds its board package from. Which boards there are is boards.json's (BOARD_KEYS).
 REF = 'main'
