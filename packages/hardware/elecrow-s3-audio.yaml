@@ -1,0 +1,61 @@
+# ESP Screens - Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 audio: a PDM microphone and an I2S amplifier,
+# both behind an I2C audio controller at 0x30 on the board's touch_bus. The controller's protocol is taken from
+# Elecrow's own Arduino example for the CrowPanel Advanced 5.0-inch S3 (lesson-10, Mic_Record_5s_Playback):
+# - 248: unmute the on-board amplifier
+# - 249: mute the on-board amplifier
+# The microphone and amplifier use separate I2S buses so the screen can listen and speak without sharing one.
+packages:
+  # The shared mixer, media player and call controls.
+  speaker: !include ../features/audio-speaker.yaml
+  # Switch the amplifier on when sound plays and off in silence.
+  audio_amplifier: !include ../features/audio-amplifier.yaml
+
+substitutions:
+  # The amplifier has no volume register, so the volume is turned down in software (-49 dB at 0 to 0 dB at 1).
+  AUDIO_DOUT_PIN: GPIO4
+  AUDIO_DAC_DB_AT_0: "-49"
+  AUDIO_DAC_DB_AT_1: "0"
+  # Elecrow's example records and plays at 16 kHz; keep the bus at that rate.
+  AUDIO_SAMPLE_RATE: "16000"
+  AUDIO_AMPLIFIER: board_speaker_amp
+
+# Speaker I2S bus on GPIO5 (BCLK) / GPIO6 (LRCLK); the data pin is AUDIO_DOUT_PIN (GPIO4).
+# Microphone I2S bus on GPIO19 (PDM clock); the data pin is GPIO20.
+i2s_audio:
+  - id: ts_speaker_bus
+    i2s_bclk_pin: GPIO5
+    i2s_lrclk_pin: GPIO6
+  - id: ts_mic_bus
+    i2s_lrclk_pin: GPIO19
+
+# The on-board amplifier has no control interface; remove the audio_dac that a codec would need.
+speaker:
+  - id: !extend ts_speaker_out
+    audio_dac: !remove
+
+# The microphone is PDM, not an external ADC, on its own I2S bus.
+microphone:
+  - platform: i2s_audio
+    id: ts_microphone
+    i2s_audio_id: ts_mic_bus
+    i2s_din_pin: GPIO20
+    pdm: true
+    sample_rate: 16000
+    bits_per_sample: 16bit
+    channel: left
+
+# The audio controller's amplifier control. It shares the I2C bus with the backlight and GT911.
+switch:
+  - platform: template
+    id: board_speaker_amp
+    internal: true
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - lambda: |-
+          uint8_t cmd[1] = {248};
+          id(touch_bus).write(0x30, cmd, 1);
+    turn_off_action:
+      - lambda: |-
+          uint8_t cmd[1] = {249};
+          id(touch_bus).write(0x30, cmd, 1);
