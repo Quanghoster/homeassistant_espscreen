@@ -1,0 +1,142 @@
+# ESP Screens - Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 HMI display, EXPERIMENTAL.
+# A 5.0-inch 800 x 480 IPS RGB panel with GT911 capacitive touch, on an ESP32-S3-WROOM-1.
+#
+# Built from Elecrow's own ESPHome example for the CrowPanel Advanced 5.0-inch ESP32-S3 boards
+# (https://github.com/Elecrow-RD/CrowPanel-Advance-5-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480).
+# The example was published for hardware V1.2 and V1.3; this board file targets that wiring.
+#
+# The glass is 800 x 480 RGB driven over a parallel bus (mipi_rgb / rpi_dpi_rgb). The touch controller and the
+# panel's backlight share one I2C bus: the backlight is dimmable via an I2C device at 0x30 (a single byte,
+# 0 = full on, 245 = off), and the GT911 touch controller answers at 0x5D with no reset or interrupt line wired
+# to a GPIO.
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
+# is added. Two entry files include this one: checkout/elecrowp45.yaml (a build on this computer) and
+# packages/elecrowp45.yaml (the package a screen builds from over GitHub).
+packages:
+  # The chip and its memory for an ESP32-S3 RGB panel.
+  hardware: !include ../hardware/esp32s3-rgb.yaml
+  # The GT911 touch controller part.
+  touch_panel: !include ../hardware/parts/gt911.yaml
+  # The shared look, features and touch behaviour.
+  look: !include ../looks/standard.yaml
+  large_icons: !include ../features/large-icons.yaml
+  large_title: !include ../features/large-title.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  snapshot: !include ../features/snapshot.yaml
+  # The BOOT key, GPIO0, as the standby key: a press puts the screen in standby or wakes it.
+  standby_key: !include ../features/standby-key.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "elecrowp45"
+  DEVICE_NAME: "elecrowp45-new"
+  DEVICE_FRIENDLY_NAME: "My Elecrow 5"
+  STANDBY_KEY_PIN: GPIO0                        # the standby key (features/standby-key.yaml)
+
+  # The glass: the panel's own pixels and its density, 933 diagonal pixels over 5.0 inches.
+  PANEL_W: "800"
+  PANEL_H: "480"
+  DISPLAY_DPI: "186.590"
+  # The tile grid a screen starts with lying down; the editor changes it later within what the glass holds.
+  # Three by three, the same as the other 800 x 480 5-inch boards, keeps a tile about 34 x 14 mm.
+  GRID_COLS: "3"
+  GRID_ROWS: "3"
+  # Standing up: one column of five cards.
+  GRID_COLS_PORTRAIT: "1"
+  GRID_ROWS_PORTRAIT: "5"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+).
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+  # LVGL's draw buffer as a share of the screen: 12 % of 800 x 480, as on the other 800 x 480 S3 boards.
+  LVGL_BUFFER_SIZE: "12%"
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esp32:
+  flash_size: 16MB
+
+logger:
+  # The USB-C port goes through a USB-to-UART chip, not the chip's own USB, so logs go out over UART0.
+  hardware_uart: UART0
+
+# The GT911 and the backlight controller share this bus.
+i2c:
+  id: touch_bus
+  sda: GPIO15
+  scl: GPIO16
+  frequency: 400kHz
+  scan: true
+
+# The backlight is dimmable over I2C: device 0x30 takes a single byte, 0 = full on, 245 = off.
+output:
+  - platform: template
+    id: gpio_backlight_pwm
+    type: float
+    write_action:
+      - lambda: |-
+          uint8_t brightness = static_cast<uint8_t>((1.0f - state) * 245.0f);
+          uint8_t cmd[1] = {brightness};
+          id(touch_bus).write(0x30, cmd, 1);
+
+# The GT911 has no reset or interrupt line wired to the ESP32-S3, and reports panel pixels 0 to 799 by 0 to 479.
+touchscreen:
+  - id: !extend ts_touch
+    address: 0x5D
+    calibration:
+      x_min: 0
+      x_max: ${PANEL_W}
+      y_min: 0
+      y_max: ${PANEL_H}
+
+# The ST7262 RGB panel, using Elecrow's pins, timings and colour order from their ESPHome example.
+display:
+  - platform: mipi_rgb
+    model: custom
+    id: my_display
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    color_order: RGB
+    invert_colors: true
+    update_interval: never
+    auto_clear_enabled: false
+    pclk_frequency: 16MHz
+    pclk_inverted: false
+    de_pin: GPIO42
+    hsync_pin: GPIO40
+    vsync_pin: GPIO41
+    pclk_pin: GPIO39
+    hsync_pulse_width: 4
+    hsync_front_porch: 8
+    hsync_back_porch: 8
+    vsync_pulse_width: 4
+    vsync_front_porch: 8
+    vsync_back_porch: 8
+    data_pins:
+      red:
+        - GPIO7
+        - GPIO17
+        - GPIO18
+        - GPIO3
+        - GPIO46
+      green:
+        - GPIO9
+        - GPIO10
+        - GPIO11
+        - GPIO12
+        - GPIO13
+        - GPIO14
+      blue:
+        - GPIO21
+        - GPIO47
+        - GPIO48
+        - GPIO45
+        - GPIO38

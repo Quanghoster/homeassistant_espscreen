@@ -1,7 +1,7 @@
 # Elecrow CrowPanel Advanced 5.0-inch ESP32-P4
 
 Board file: `packages/boards/elecrow-p4-5.yaml`  
-Catalog key: `elecrowp45`  
+Catalog key: `elecrowp45-p4`  
 Status: **experimental**
 
 A 5.0-inch 800 x 480 IPS RGB touch screen with an **ESP32-P4** application processor and an **ESP32-C6**
@@ -34,16 +34,23 @@ Wi-Fi/BLE co-processor, sold by Elecrow as the *CrowPanel Advanced 5.0-inch ESP3
 cd checkout
 cp secrets.example.yaml secrets.yaml
 # edit secrets.yaml with your Wi-Fi and keys
-esphome run elecrowp45.yaml
+esphome run elecrowp45-p4.yaml
 ```
 
 ## How to install from Tessera Screen Manager
 
 In the app, add a new screen and pick **Elecrow CrowPanel Advanced 5.0 ESP32-P4** from the list.
-The firmware builds from `packages/elecrowp45.yaml` in this repository.
+The firmware builds from `packages/elecrowp45-p4.yaml` in this repository.
+
+## ESP32-S3 variant
+
+There is also an ESP32-S3-based 5.0-inch CrowPanel Advanced board (SKU `DIS02050A` / `DIS02050A001`).
+It uses the catalog key `elecrowp45` and the board file `packages/boards/elecrow-s3-5.yaml`.
+See the `boards.yaml` entry and the board file comments for its pinout and I2C backlight details.
 
 ## Hardware variant note
 
 There are several Elecrow 5-inch HMI boards. This file targets the **ESP32-P4** model from Elecrow's
 repository `-CrowPanel-Advanced-5inch-ESP32-P4-HMI-AI-Display-800x480-IPS-Touch-Screen` and follows the
-*V2.0* ESPHome example. If your board is an older ESP32-S3 5-inch Elecrow, this board file is not for it.
+*V2.0* ESPHome example. If your board is the ESP32-S3 5-inch Elecrow, use the `elecrowp45` board
+instead.

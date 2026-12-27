@@ -455,13 +455,13 @@
   "wide_slots": true,
   "width": 320
  },
- "checkout/elecrowp45.yaml": {
+ "checkout/elecrowp45-p4.yaml": {
   "alert": {
    "line": 27,
    "title_line": 35
   },
   "battery": false,
-  "board": "elecrowp45",
+  "board": "elecrowp45-p4",
   "camera": {
    "full": [
     800,
@@ -515,6 +515,170 @@
   "max_bar_items": 12,
   "max_pages": 16,
   "max_tiles": 256,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "clock_page",
+   "doorbell",
+   "camera_controls",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history",
+   "calendar_grid",
+   "energy_flow",
+   "cover_window",
+   "scene_tiles",
+   "living_icons",
+   "saver_menu"
+  ],
+  "orientations": {
+   "landscape": {
+    "camera": {
+     "full": [
+      800,
+      480
+     ],
+     "thumb": [
+      420,
+      236
+     ]
+    },
+    "columns": 3,
+    "height": 480,
+    "max": [
+     4,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 3,
+    "width": 800
+   },
+   "portrait": {
+    "camera": {
+     "full": [
+      480,
+      800
+     ],
+     "thumb": [
+      400,
+      225
+     ]
+    },
+    "columns": 1,
+    "height": 800,
+    "max": [
+     2,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 5,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "preview_lacks": [
+   "call",
+   "call_direct",
+   "call_room",
+   "camera_controls",
+   "doorbell",
+   "energy_history",
+   "group_covers",
+   "saver_menu"
+  ],
+  "rows": 3,
+  "section": {
+   "band": 43,
+   "ink_top": 5,
+   "line": 23,
+   "title_top": 20
+  },
+  "spacing": {
+   "circle": 59,
+   "gap": 12,
+   "gap_y": 12,
+   "margin": 16,
+   "page_bar": 51,
+   "radius": 24,
+   "tile_pad": 13,
+   "top": 58
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 800
+ },
+ "checkout/elecrowp45.yaml": {
+  "alert": {
+   "line": 27,
+   "title_line": 35
+  },
+  "battery": false,
+  "board": "elecrowp45",
+  "camera": {
+   "full": [
+    800,
+    480
+   ],
+   "thumb": [
+    420,
+    236
+   ]
+  },
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 5.0,
+   "model": "CrowPanel Advanced 5.0 ESP32-S3",
+   "name": "Elecrow",
+   "order": 36,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 3,
+  "dimmable": true,
+  "dpi": 187,
+  "esphome": "2026.11.1",
+  "features": [],
+  "firmware": "0.80.0",
+  "fonts": {
+   "headline": 30,
+   "icon": 46,
+   "icon_home": 37,
+   "icon_mini": 29,
+   "label": 20,
+   "large_title": 59,
+   "setpoint": 70,
+   "sublabel": 18,
+   "sublabel_big": 23,
+   "watch_icon": 20,
+   "watch_value": 42
+  },
+  "height": 480,
+  "hotspot": true,
+  "icon_bpp": 4,
+  "inks": 0,
+  "look": "standard",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
   "modules": [
    "dock",
    "vacuum_card",
@@ -6912,6 +7076,170 @@
    "calibrate": false,
    "choices": {},
    "inch": 5.0,
+   "model": "CrowPanel Advanced 5.0 ESP32-S3",
+   "name": "Elecrow",
+   "order": 36,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 3,
+  "dimmable": true,
+  "dpi": 187,
+  "esphome": "2026.11.1",
+  "features": [],
+  "firmware": "0.80.0",
+  "fonts": {
+   "headline": 30,
+   "icon": 46,
+   "icon_home": 37,
+   "icon_mini": 29,
+   "label": 20,
+   "large_title": 59,
+   "setpoint": 70,
+   "sublabel": 18,
+   "sublabel_big": 23,
+   "watch_icon": 20,
+   "watch_value": 42
+  },
+  "height": 480,
+  "hotspot": true,
+  "icon_bpp": 4,
+  "inks": 0,
+  "look": "standard",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "clock_page",
+   "doorbell",
+   "camera_controls",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history",
+   "calendar_grid",
+   "energy_flow",
+   "cover_window",
+   "scene_tiles",
+   "living_icons",
+   "saver_menu"
+  ],
+  "orientations": {
+   "landscape": {
+    "camera": {
+     "full": [
+      800,
+      480
+     ],
+     "thumb": [
+      420,
+      236
+     ]
+    },
+    "columns": 3,
+    "height": 480,
+    "max": [
+     4,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 3,
+    "width": 800
+   },
+   "portrait": {
+    "camera": {
+     "full": [
+      480,
+      800
+     ],
+     "thumb": [
+      400,
+      225
+     ]
+    },
+    "columns": 1,
+    "height": 800,
+    "max": [
+     2,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 5,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "preview_lacks": [
+   "call",
+   "call_direct",
+   "call_room",
+   "camera_controls",
+   "doorbell",
+   "energy_history",
+   "group_covers",
+   "saver_menu"
+  ],
+  "rows": 3,
+  "section": {
+   "band": 43,
+   "ink_top": 5,
+   "line": 23,
+   "title_top": 20
+  },
+  "spacing": {
+   "circle": 59,
+   "gap": 12,
+   "gap_y": 12,
+   "margin": 16,
+   "page_bar": 51,
+   "radius": 24,
+   "tile_pad": 13,
+   "top": 58
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 800
+ },
+ "elecrowp45-p4": {
+  "alert": {
+   "line": 27,
+   "title_line": 35
+  },
+  "battery": false,
+  "board": "elecrowp45-p4",
+  "camera": {
+   "full": [
+    800,
+    480
+   ],
+   "thumb": [
+    420,
+    236
+   ]
+  },
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 5.0,
    "model": "CrowPanel Advanced 5.0 ESP32-P4",
    "name": "Elecrow",
    "order": 35,
@@ -9472,13 +9800,13 @@
   "wide_slots": true,
   "width": 320
  },
- "packages/elecrowp45.yaml": {
+ "packages/elecrowp45-p4.yaml": {
   "alert": {
    "line": 27,
    "title_line": 35
   },
   "battery": false,
-  "board": "elecrowp45",
+  "board": "elecrowp45-p4",
   "camera": {
    "full": [
     800,
@@ -9532,6 +9860,170 @@
   "max_bar_items": 12,
   "max_pages": 16,
   "max_tiles": 256,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "clock_page",
+   "doorbell",
+   "camera_controls",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history",
+   "calendar_grid",
+   "energy_flow",
+   "cover_window",
+   "scene_tiles",
+   "living_icons",
+   "saver_menu"
+  ],
+  "orientations": {
+   "landscape": {
+    "camera": {
+     "full": [
+      800,
+      480
+     ],
+     "thumb": [
+      420,
+      236
+     ]
+    },
+    "columns": 3,
+    "height": 480,
+    "max": [
+     4,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 3,
+    "width": 800
+   },
+   "portrait": {
+    "camera": {
+     "full": [
+      480,
+      800
+     ],
+     "thumb": [
+      400,
+      225
+     ]
+    },
+    "columns": 1,
+    "height": 800,
+    "max": [
+     2,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 5,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "preview_lacks": [
+   "call",
+   "call_direct",
+   "call_room",
+   "camera_controls",
+   "doorbell",
+   "energy_history",
+   "group_covers",
+   "saver_menu"
+  ],
+  "rows": 3,
+  "section": {
+   "band": 43,
+   "ink_top": 5,
+   "line": 23,
+   "title_top": 20
+  },
+  "spacing": {
+   "circle": 59,
+   "gap": 12,
+   "gap_y": 12,
+   "margin": 16,
+   "page_bar": 51,
+   "radius": 24,
+   "tile_pad": 13,
+   "top": 58
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 800
+ },
+ "packages/elecrowp45.yaml": {
+  "alert": {
+   "line": 27,
+   "title_line": 35
+  },
+  "battery": false,
+  "board": "elecrowp45",
+  "camera": {
+   "full": [
+    800,
+    480
+   ],
+   "thumb": [
+    420,
+    236
+   ]
+  },
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 5.0,
+   "model": "CrowPanel Advanced 5.0 ESP32-S3",
+   "name": "Elecrow",
+   "order": 36,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 3,
+  "dimmable": true,
+  "dpi": 187,
+  "esphome": "2026.11.1",
+  "features": [],
+  "firmware": "0.80.0",
+  "fonts": {
+   "headline": 30,
+   "icon": 46,
+   "icon_home": 37,
+   "icon_mini": 29,
+   "label": 20,
+   "large_title": 59,
+   "setpoint": 70,
+   "sublabel": 18,
+   "sublabel_big": 23,
+   "watch_icon": 20,
+   "watch_value": 42
+  },
+  "height": 480,
+  "hotspot": true,
+  "icon_bpp": 4,
+  "inks": 0,
+  "look": "standard",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
   "modules": [
    "dock",
    "vacuum_card",

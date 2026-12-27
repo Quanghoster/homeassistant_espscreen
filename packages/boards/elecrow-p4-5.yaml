@@ -11,8 +11,8 @@
 #
 # A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
 # features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
-# is added. Two entry files include this one: checkout/elecrowp45.yaml (a build on this computer) and
-# packages/elecrowp45.yaml (the package a screen builds from over GitHub).
+# is added. Two entry files include this one: checkout/elecrowp45-p4.yaml (a build on this computer) and
+# packages/elecrowp45-p4.yaml (the package a screen builds from over GitHub).
 packages:
   # What every ESP32-P4 screen shares: chip, PSRAM, Wi-Fi co-processor memory options and the panel watch sensors.
   # The board file adds its own Wi-Fi wiring, I2C bus, panel and backlight below.
@@ -30,8 +30,8 @@ packages:
 
 substitutions:
   # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
-  BOARD_ID: "elecrowp45"
-  DEVICE_NAME: "elecrowp45-new"
+  BOARD_ID: "elecrowp45-p4"
+  DEVICE_NAME: "elecrowp45-p4-new"
   DEVICE_FRIENDLY_NAME: "My Elecrow P4 5"
 
   # The glass: the panel's own pixels and its density, 933 diagonal pixels over 5.0 inches.
