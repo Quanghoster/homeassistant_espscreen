@@ -147,6 +147,12 @@ touchscreen:
       y_min: 0
       y_max: ${PANEL_H}
 
+# The command bus the mipi_rgb driver uses for the panel's init sequence.
+spi:
+  - id: spi_bus
+    clk_pin: GPIO26
+    mosi_pin: GPIO47
+
 # The RGB panel, using Elecrow's pins, timings and init sequence from their ESPHome example.
 display:
   - platform: mipi_rgb
