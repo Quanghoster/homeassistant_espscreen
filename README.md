@@ -423,7 +423,7 @@ while it keeps your country's clock and numbers.
 ## Installing from Home Assistant
 
 ### Which screen
-
+## Added support for the 5 inch Elcrow and PANLEE screens
 | Screen | Resolution | Display / touch |
 | --- | --- | --- |
 | [CYD ESP32-2432S028](https://tessera-maxgramser.on-forge.com/screens/cyd) | 320 × 240, 2 × 3 tiles | ILI9341 / resistive XPT2046 |
