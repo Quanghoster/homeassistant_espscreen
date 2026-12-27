@@ -98,8 +98,7 @@ touchscreen:
 
 # The ST7262 RGB panel, using Elecrow's pins, timings and colour order from their ESPHome example.
 display:
-  - platform: mipi_rgb
-    model: custom
+  - platform: rpi_dpi_rgb
     id: my_display
     dimensions:
       width: ${PANEL_W}
