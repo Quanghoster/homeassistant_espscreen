@@ -13,6 +13,7 @@ packages:
 substitutions:
   # The amplifier has no volume register, so the volume is turned down in software (-49 dB at 0 to 0 dB at 1).
   AUDIO_DOUT_PIN: GPIO4
+  AUDIO_DIN_PIN: GPIO20
   AUDIO_DAC_DB_AT_0: "-49"
   AUDIO_DAC_DB_AT_1: "0"
   # Elecrow's example records and plays at 16 kHz; keep the bus at that rate.
@@ -33,16 +34,13 @@ speaker:
   - id: !extend ts_speaker_out
     audio_dac: !remove
 
-# The microphone is PDM, not an external ADC, on its own I2S bus.
+# The microphone is PDM, not an external ADC; it keeps the settings from features/audio.yaml and only overrides
+# the I2S bus and data pin via the AUDIO_DIN_PIN substitution, then sets pdm: true.
 microphone:
-  - platform: i2s_audio
-    id: ts_microphone
-    i2s_audio_id: ts_mic_bus
-    i2s_din_pin: GPIO20
+  - id: !extend ts_microphone
     pdm: true
-    sample_rate: 16000
-    bits_per_sample: 16bit
-    channel: left
+    i2s_din_pin: GPIO20
+    i2s_audio_id: ts_mic_bus
 
 # The audio controller's amplifier control. It shares the I2C bus with the backlight and GT911.
 switch:
