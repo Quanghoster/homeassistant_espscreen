@@ -102,7 +102,7 @@ esp_ldo:
   - channel: 3
     voltage: 2.5V
   - channel: 4
-    voltage: 3.3V
+    voltage: passthrough
 
 # The P4 has no radio: an ESP32-C6 beside it does the Wi-Fi over a four-bit SDIO bus.
 esp32_hosted:
