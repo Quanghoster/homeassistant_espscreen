@@ -1,14 +1,14 @@
 # ESP Screens - Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 audio: a PDM microphone and an I2S amplifier,
-# both behind an I2C audio controller at 0x30 on the board's touch_bus. The controller's protocol is taken
-# from Elecrow's own Arduino example for the CrowPanel Advanced 5.0-inch S3
-# (lesson-10, Mic_Record_5s_Playback):
-# - 2:   select the microphone path
-# - 3:   select the speaker path
+# both behind an I2C audio controller at 0x30 on the board's touch_bus. The controller's protocol is taken from
+# Elecrow's own Arduino example for the CrowPanel Advanced 5.0-inch S3 (lesson-10, Mic_Record_5s_Playback):
 # - 248: unmute the on-board amplifier
 # - 249: mute the on-board amplifier
+# The microphone and amplifier use separate I2S buses so the screen can listen and speak without sharing one.
 packages:
   # The shared microphone, mixer, media player and call controls.
   audio: !include ../features/audio.yaml
+  # Switch the amplifier on when sound plays and off in silence.
+  audio_amplifier: !include ../features/audio-amplifier.yaml
 
 substitutions:
   # The amplifier has no volume register, so the volume is turned down in software (-49 dB at 0 to 0 dB at 1).
@@ -18,6 +18,7 @@ substitutions:
   AUDIO_DAC_DB_AT_1: "0"
   # Elecrow's example records and plays at 16 kHz; keep the bus at that rate.
   AUDIO_SAMPLE_RATE: "16000"
+  AUDIO_AMPLIFIER: board_speaker_amp
 
 # Speaker I2S bus on GPIO5 (BCLK) / GPIO6 (LRCLK); the data pin is AUDIO_DOUT_PIN (GPIO4).
 # Microphone I2S bus on GPIO19 (PDM clock); the data pin is GPIO20.
@@ -55,34 +56,3 @@ switch:
       - lambda: |-
           uint8_t cmd[1] = {249};
           id(touch_bus).write(0x30, cmd, 1);
-
-# Switch the controller between microphone and speaker paths, and the amplifier on/off around sounds.
-interval:
-  - interval: 20ms
-    then:
-      - lambda: |-
-          static uint32_t heard = 0;
-          static bool last_speaking = false;
-          const uint32_t now = millis();
-          const bool speaking = !id(ts_speaker_out).is_stopped();
-          if (speaking != last_speaking) {
-            // Mic path when idle so the wake word can listen; speaker path when sound plays.
-            uint8_t cmd[1] = {speaking ? 3 : 2};
-            id(touch_bus).write(0x30, cmd, 1);
-            last_speaking = speaking;
-          }
-          if (id(ts_speaker_out).is_running() && id(ts_speaker_out).has_buffered_data()) heard = now ? now : 1;
-          const bool on = heard != 0 && now - heard < 300;
-          if (on != id(board_speaker_amp).state) {
-            if (on) id(board_speaker_amp).turn_on();
-            else id(board_speaker_amp).turn_off();
-          }
-
-esphome:
-  on_boot:
-    - priority: -100
-      then:
-        - lambda: |-
-            // Start with microphone path so the wake word can listen.
-            uint8_t cmd[1] = {2};
-            id(touch_bus).write(0x30, cmd, 1);
