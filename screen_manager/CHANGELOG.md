@@ -1,3 +1,6 @@
+## 0.4.137 (firmware 0.82.0)
+- **Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 now has audio.** The board file adds the on-board PDM microphone (clock GPIO19, data GPIO20) and I2S amplifier (BCLK GPIO5, LRCLK GPIO6, data GPIO4), so audio plugins such as the voice assistant are offered for it. The amplifier is muted and unmuted through the same I2C controller that dims the backlight (address `0x30`), using the commands from Elecrow's own Arduino example. The audio path switching that example also uses is not configured yet; report whether the microphone and speaker work for you.
+
 ## 0.4.136 (firmware 0.82.0)
 - **New board: Elecrow CrowPanel Advanced 5.0-inch ESP32-S3 (experimental).** The 5-inch 800 x 480 RGB panel with an ESP32-S3-WROOM-1, ST7262 display, GT911 capacitive touch and an I2C backlight controller is now in New screen. The board file follows Elecrow's V1.2/V1.3 ESPHome example and uses the `rpi_dpi_rgb` display platform.
 - **Elecrow CrowPanel Advanced 5.0-inch ESP32-P4 becomes its own board.** The existing ESP32-P4 variant is now listed separately as *Elecrow CrowPanel Advanced 5.0 ESP32-P4*, with board key `elecrowp45-p4`, so the `elecrowp45` key can point to the ESP32-S3 variant (SKU `DIS02050A` / `DIS02050A001`). If you installed the P4 variant before, it stays on its existing board key.

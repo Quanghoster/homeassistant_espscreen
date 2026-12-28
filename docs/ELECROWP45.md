@@ -46,7 +46,10 @@ The firmware builds from `packages/elecrowp45-p4.yaml` in this repository.
 
 There is also an ESP32-S3-based 5.0-inch CrowPanel Advanced board (SKU `DIS02050A` / `DIS02050A001`).
 It uses the catalog key `elecrowp45` and the board file `packages/boards/elecrow-s3-5.yaml`.
-See the `boards.yaml` entry and the board file comments for its pinout and I2C backlight details.
+The S3 board file adds a PDM microphone (clock GPIO19, data GPIO20) and an I2S amplifier
+(BCLK GPIO5, LRCLK GPIO6, data GPIO4), so audio plugins such as the voice assistant are offered.
+The amplifier is muted and unmuted through the same I2C controller at address `0x30` that dims the backlight,
+using commands 248/249 from Elecrow's own Arduino example. See the board file comments for the full pinout.
 
 ## Hardware variant note
 

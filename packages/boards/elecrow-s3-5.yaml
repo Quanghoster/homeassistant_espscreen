@@ -5,10 +5,12 @@
 # (https://github.com/Elecrow-RD/CrowPanel-Advance-5-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480).
 # The example was published for hardware V1.2 and V1.3; this board file targets that wiring.
 #
-# The glass is 800 x 480 RGB driven over a parallel bus (mipi_rgb / rpi_dpi_rgb). The touch controller and the
-# panel's backlight share one I2C bus: the backlight is dimmable via an I2C device at 0x30 (a single byte,
-# 0 = full on, 245 = off), and the GT911 touch controller answers at 0x5D with no reset or interrupt line wired
-# to a GPIO.
+# The glass is 800 x 480 RGB driven over a parallel bus (mipi_rgb / rpi_dpi_rgb). The touch controller, the
+# backlight and the on-board audio controller share one I2C bus: the backlight is dimmable via the controller at
+# address 0x30 (a single byte, 0 = full on, 245 = off), the GT911 touch controller answers at 0x5D with no reset or
+# interrupt line wired to a GPIO, and the same controller mutes/unmutes the amplifier with commands 248/249.
+# A PDM microphone (clock GPIO19, data GPIO20) and an I2S amplifier (BCLK GPIO5, LRCLK GPIO6, data GPIO4) give the
+# screen its audio.
 #
 # A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
 # features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
@@ -30,6 +32,8 @@ packages:
   snapshot: !include ../features/snapshot.yaml
   # The BOOT key, GPIO0, as the standby key: a press puts the screen in standby or wakes it.
   standby_key: !include ../features/standby-key.yaml
+  # The loudspeaker and PDM microphone, controlled through the board's I2C audio controller.
+  audio: !include ../hardware/elecrow-s3-audio.yaml
 
 substitutions:
   # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
